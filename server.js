@@ -7,6 +7,9 @@ const port = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
 app.use('/', schoolRoutes);
+app.get('/', (req, res) => {
+  res.send('server is running');
+});
 async function startServer() {
   try {
     // await ensureDatabaseExists();
