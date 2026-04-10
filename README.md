@@ -67,7 +67,6 @@ PORT=5000 npm start
 ## Scripts
 
 - `npm start` - Start the development server
-- `npm test` - Run tests (not yet configured)
 
 ## Environment Variables
 
