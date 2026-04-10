@@ -71,11 +71,41 @@ PORT=5000 npm start
 
 ## Environment Variables
 
-- `PORT` - Server port (default: 3000)
+Create a `.env` file in the project root with the following variables:
+
+```env
+# Server Configuration
+PORT=3000
+
+# Database Configuration
+DATABASE_URL=mysql://username:password@host:port/database_name
+DB_CONNECTION_LIMIT=10
+```
+
+### Variable Details
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `PORT` | No | 3000 | Server port number |
+| `DATABASE_URL` | Yes | - | MySQL connection string in format: `mysql://user:password@host:port/dbname` |
+| `DB_CONNECTION_LIMIT` | No | 10 | Maximum number of concurrent database connections |
+
+### Example `.env` file:
+
+```env
+PORT=3000
+DATABASE_URL=mysql://root:password123@localhost:3306/educase_schools
+DB_CONNECTION_LIMIT=10
+```
 
 ## Configuration
 
-Database connection settings can be configured in `config/db.js`.
+Database connection settings are managed through the `DATABASE_URL` environment variable. The application parses this URL to extract:
+- Host
+- Username
+- Password
+- Database name
+- Port
 
 ## License
 
